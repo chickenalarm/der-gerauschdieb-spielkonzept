@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Der Geräuschdieb</title>
+<meta name="claude:search" content="Der Geräuschdieb ist ein deutsches 3D-Schleichspiel und Rätselspiel im Browser. Man klaut Dingen ihr Geräusch, damit verlieren sie ihre Eigenschaft, und setzt es anderen Dingen ein. Acht Viertel einer stummen Gipsstadt, die mit jedem gefundenen Ton Farbe bekommt. Steuerung mit Tastatur, Maus oder Touch.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:ital,wght@0,400;0,500;0,700;1,400&family=Federo&display=swap">
+<link rel="stylesheet" href="stil.css">
+</head>
+<body class="titelbild">
+<canvas id="bild" aria-label="Die Stadt, von schräg oben gesehen"></canvas>
+
+<div id="hud" hidden>
+  <header>
+    <h2 id="ort">Flussviertel</h2>
+    <svg id="noten" viewBox="0 0 240 60" role="img" aria-label="Die gefundene Melodie"></svg>
+    <nav><button id="tipp">Tipp<kbd>H</kbd></button><button id="ton">Ton aus</button><button id="mAuf">Menü<kbd>Esc</kbd></button></nav>
+  </header>
+  <div id="ziel" hidden>
+    <strong id="zName">Fluss</strong><span id="zKlang">Plätschern</span>
+    <button id="zKnopf"><kbd>E</kbd><span id="zVerb">Klauen</span></button><small id="zHilfe" hidden>Fach wählen</small>
+  </div>
+  <p id="sagt" role="status" aria-live="polite"></p>
+  <footer>
+    <button id="zuhalten" aria-pressed="false">Zuhalten</button>
+    <div id="rucksack" role="group" aria-label="Rucksack mit drei Fächern">
+      <button id="f0"><kbd>1</kbd><b>Fach 1</b><small>leer</small></button><button id="f1"><kbd>2</kbd><b>Fach 2</b><small>leer</small></button><button id="f2"><kbd>3</kbd><b>Fach 3</b><small>leer</small></button>
+    </div>
+    <button id="aktion">Klauen</button>
+  </footer>
+</div>
+
+<section id="titel">
+  <h1>Der Geräuschdieb</h1>
+  <p>Seit einem Jahr hat die Stadt keine Musik mehr. Jemand hat sie gestohlen, Ton für Ton. Du kannst Dingen ihr Geräusch klauen, also hol sie zurück.</p>
+  <div><button id="tWeiter" hidden>Weiter</button><button id="tNeu">Losschleichen</button></div>
+  <small>Am schönsten mit Kopfhörern</small>
+</section>
+
+<section id="karte" class="brief" role="dialog" aria-modal="true" aria-labelledby="kTitel" hidden>
+  <article><h2 id="kTitel"></h2><svg id="kNoten" viewBox="0 0 240 60" aria-hidden="true" hidden></svg><div id="kText"></div><p id="kGruss">L.</p><button id="kWeiter">Weiter</button></article>
+</section>
+
+<section id="menue" role="dialog" aria-modal="true" aria-label="Menü" hidden>
+  <article>
+    <h2>Pause</h2>
+    <div id="mKnoepfe"><button id="mWeiter">Weiterspielen</button><button id="mNeu" class="zart">Viertel neu beginnen</button><button id="mTitel" class="zart">Zum Titelbild</button></div>
+    <dl>
+      <div><dt>Laufen</dt><dd>WASD, Pfeiltasten oder Klick auf den Boden</dd></div>
+      <div><dt>Klauen, zerschlagen</dt><dd><kbd>E</kbd> oder Leertaste</dd></div>
+      <div><dt>Einsetzen, tauschen</dt><dd><kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd> vor einem Ding</dd></div>
+      <div><dt>Loslassen</dt><dd>Fach gedrückt halten, wenn nichts in der Nähe ist. Das Geräusch lockt Wachen an und fliegt heim.</dd></div>
+      <div><dt>Rucksack zuhalten</dt><dd><kbd>Shift</kbd>. Du bist langsamer, aber nur halb so laut.</dd></div>
+      <div><dt>Tipp, Ton, Pause</dt><dd><kbd>H</kbd> <kbd>M</kbd> <kbd>Esc</kbd></dd></div>
+    </dl>
+    <h3>Viertel</h3><div id="mListe"></div>
+  </article>
+</section>
+
+<section id="blende" hidden><div><h2 id="bTitel"></h2><p id="bText"></p></div></section>
+<section id="schluss" hidden><p id="sSatz"></p></section>
+<section id="ende" hidden><h2>Ende</h2><p>Und Musik.</p><button id="eNochmal">Zurück auf die Dächer</button></section>
+
+<script src="js/three.min.js"></script>
+<script src="js/daten.js"></script>
+<script src="js/klang.js"></script>
+<script src="js/bau.js"></script>
+<script src="js/figuren.js"></script>
+<script src="js/spiel.js"></script>
+<script src="js/bild.js"></script>
+<script src="js/haupt.js"></script>
+</body>
+</html>
