@@ -1,3 +1,9 @@
+/* Schriften liegen bei, damit das Spiel ohne fremde Server läuft (Lizenzen in lizenzen/) */
+@font-face { font-family: Federo; src: url(schriften/federo-400.woff2) format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Alegreya Sans"; src: url(schriften/alegreya-sans-400.woff2) format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Alegreya Sans"; src: url(schriften/alegreya-sans-500.woff2) format("woff2"); font-weight: 500; font-display: swap; }
+@font-face { font-family: "Alegreya Sans"; src: url(schriften/alegreya-sans-700.woff2) format("woff2"); font-weight: 700; font-display: swap; }
+
 :root { color-scheme: dark; --tinte: #14262c; --kreide: #f3f1eb; --leise: #c5d0d0; --rot: #d5303e; --hg: #3a3a5e; --schrift: "Alegreya Sans", "Segoe UI", system-ui, sans-serif; --zier: Federo, "Alegreya Sans", Georgia, serif; }
 * { box-sizing: border-box; min-width: 0; }
 [hidden] { display: none !important; }

@@ -74,9 +74,12 @@ const TASTE = { KeyW: 'o', ArrowUp: 'o', KeyS: 'u', ArrowDown: 'u', KeyA: 'l', A
 const halten = [null, null, null];
 function fachAb(i) { if (halten[i]) return; halten[i] = { t: performance.now(), los: false }; }
 function fachAuf(i) { const h = halten[i]; halten[i] = null; if (h && !h.los) fach(i); }
+const rollt = () => ['karte', 'menue'].some(i => !$(i).hidden && $(i).scrollHeight > $(i).clientHeight);
 addEventListener('keydown', e => {
   if (e.metaKey || e.ctrlKey || e.altKey) return; Klang.start();
-  if (TASTE[e.code] && G.zustand !== 'pause') { G.tasten.add(TASTE[e.code]); if (e.code.startsWith('Arrow')) e.preventDefault(); return; }
+  // Eingebettet (z. B. auf itch.io) würden diese Tasten sonst die umgebende Seite scrollen
+  if ((e.code.startsWith('Arrow') || (e.code === 'Space' && !e.target.closest?.('button'))) && !rollt()) e.preventDefault();
+  if (TASTE[e.code] && G.zustand !== 'pause') { G.tasten.add(TASTE[e.code]); return; }
   if (e.repeat) return;
   if (e.code === 'Escape' || e.code === 'KeyP') return menue();
   if (e.code === 'KeyM') return stumm();
